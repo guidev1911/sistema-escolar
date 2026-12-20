@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+
 
 class Aluno extends Model
 {
@@ -24,5 +26,12 @@ class Aluno extends Model
             'data_nascimento' => 'date',
             'ativo' => 'boolean',
         ];
+    }
+
+    public function turmas(): BelongsToMany
+    {
+        return $this->belongsToMany(Turma::class, 'matriculas')
+            ->withPivot('status')
+            ->withTimestamps();
     }
 }
