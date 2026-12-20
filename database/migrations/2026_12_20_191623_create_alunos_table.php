@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('alunos', function (Blueprint $table) {
             $table->id();
+            $table->string('matricula', 20)->unique();
+            $table->string('nome');
+            $table->string('email')->unique();
+            $table->date('data_nascimento');
+            $table->string('telefone', 20)->nullable();
+            $table->boolean('ativo')->default(true);
             $table->timestamps();
         });
     }
