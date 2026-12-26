@@ -11,7 +11,17 @@
 <main class="container">
     <nav>
         <ul><li><strong>{{ config('app.name') }}</strong></li></ul>
-        <ul><li><a href="{{ route('alunos.index') }}">Alunos</a></li></ul>
+        <ul>
+            @auth
+                <li><a href="{{ route('alunos.index') }}">Alunos</a></li>
+                <li>
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit" class="secondary outline">Sair ({{ auth()->user()->name }})</button>
+                    </form>
+                </li>
+            @endauth
+        </ul>
     </nav>
 
     @if (session('sucesso'))

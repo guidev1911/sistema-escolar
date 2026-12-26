@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 use App\Models\Aluno;
 use App\Models\Turma;
+use App\Enums\Papel;
 
 class DatabaseSeeder extends Seeder
 {
@@ -15,6 +16,28 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        
+            User::create([
+            'name' => 'Administrador',
+            'email' => 'admin@escola.test',
+            'password' => 'password',
+            'papel' => Papel::Admin,
+        ]);
+
+        User::create([
+            'name' => 'Professor Teste',
+            'email' => 'professor@escola.test',
+            'password' => 'password',
+            'papel' => Papel::Professor,
+        ]);
+
+        User::create([
+            'name' => 'Aluno Teste',
+            'email' => 'aluno@escola.test',
+            'password' => 'password',
+            'papel' => Papel::Aluno,
+        ]);
+
         $alunos = Aluno::factory(20)->create();
         $turmas = Turma::factory(5)->create();
 
