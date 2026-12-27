@@ -6,6 +6,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use App\Enums\Papel;
 
 class User extends Authenticatable
 {
@@ -43,7 +44,12 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
-            'papel' => \App\Enums\Papel::class,
+            'papel' => Papel::class,
         ];
+    }
+
+    public function temPapel(Papel ...$papeis): bool
+    {
+        return in_array($this->papel, $papeis, true);
     }
 }

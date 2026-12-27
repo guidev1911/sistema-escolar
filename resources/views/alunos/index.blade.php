@@ -1,6 +1,8 @@
 <x-layout titulo="Alunos">
     <h1>Alunos</h1>
-    <a href="{{ route('alunos.create') }}" role="button">Novo aluno</a>
+    @can('create', \App\Models\Aluno::class)
+        <a href="{{ route('alunos.create') }}" role="button">Novo aluno</a>
+    @endcan
 
     <table>
         <thead>
@@ -14,13 +16,18 @@
                 <td>{{ $aluno->email }}</td>
                 <td>{{ $aluno->ativo ? 'Sim' : 'Não' }}</td>
                 <td>
-                    <a href="{{ route('alunos.edit', $aluno) }}">Editar</a>
-                    <form action="{{ route('alunos.destroy', $aluno) }}" method="POST" style="display:inline"
-                          onsubmit="return confirm('Remover este aluno?')">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="secondary">Excluir</button>
-                    </form>
+                    @can('update', $aluno)
+                        <a href="{{ route('alunos.edit', $aluno) }}">Editar</a>
+                    @endcan
+
+                    @can('delete', $aluno)
+                        <form action="{{ route('alunos.destroy', $aluno) }}" method="POST" style="display:inline"
+                            onsubmit="return confirm('Remover este aluno?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="secondary">Excluir</button>
+                        </form>
+                    @endcan
                 </td>
             </tr>
         @empty

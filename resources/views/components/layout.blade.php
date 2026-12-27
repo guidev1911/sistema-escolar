@@ -13,7 +13,9 @@
         <ul><li><strong>{{ config('app.name') }}</strong></li></ul>
         <ul>
             @auth
-                <li><a href="{{ route('alunos.index') }}">Alunos</a></li>
+                @can('viewAny', \App\Models\Aluno::class)
+                    <li><a href="{{ route('alunos.index') }}">Alunos</a></li>
+                @endcan
                 <li>
                     <form action="{{ route('logout') }}" method="POST">
                         @csrf
