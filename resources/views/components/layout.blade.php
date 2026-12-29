@@ -16,6 +16,9 @@
                 @can('viewAny', \App\Models\Aluno::class)
                     <li><a href="{{ route('alunos.index') }}">Alunos</a></li>
                 @endcan
+                @can('viewAny', \App\Models\Turma::class)
+                    <li><a href="{{ route('turmas.index') }}">Turmas</a></li>
+                @endcan
                 <li>
                     <form action="{{ route('logout') }}" method="POST">
                         @csrf

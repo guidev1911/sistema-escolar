@@ -3,6 +3,8 @@
 use App\Http\Controllers\AlunoController;
 use App\Http\Controllers\Auth\LoginController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\MatriculaController;
+use App\Http\Controllers\TurmaController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
@@ -15,3 +17,10 @@ Route::middleware('auth')->group(function () {
     Route::redirect('/', '/alunos');
     Route::resource('alunos', AlunoController::class);
 });
+
+Route::resource('turmas', TurmaController::class)->only(['index', 'show']);
+
+Route::post('turmas/{turma}/matriculas', [MatriculaController::class, 'store'])
+    ->name('turmas.matriculas.store');
+Route::delete('turmas/{turma}/matriculas/{aluno}', [MatriculaController::class, 'destroy'])
+    ->name('turmas.matriculas.destroy');
