@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 
 class Aluno extends Model
@@ -33,5 +34,10 @@ class Aluno extends Model
         return $this->belongsToMany(Turma::class, 'matriculas')
             ->withPivot('status')
             ->withTimestamps();
+    }
+
+    public function notas(): HasMany
+    {
+        return $this->hasMany(Nota::class);
     }
 }

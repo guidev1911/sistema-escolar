@@ -4,6 +4,9 @@
         Professor: {{ $turma->professor->nome }}<br>
         Vagas: {{ $turma->alunos->count() }} / {{ $turma->vagas }}
     </p>
+    @can('lancarNotas', $turma)
+        <p><a href="{{ route('turmas.notas.index', $turma) }}" role="button">Notas e médias</a></p>
+    @endcan
 
     @can('matricular', $turma)
         <h2>Matricular aluno</h2>

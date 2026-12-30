@@ -6,6 +6,7 @@ use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\Aluno;
+use App\Models\Nota;
 use App\Models\Turma;
 use App\Enums\Papel;
 
@@ -16,15 +17,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        
-            User::create([
+        User::create([
             'name' => 'Administrador',
             'email' => 'admin@escola.test',
             'password' => 'password',
             'papel' => Papel::Admin,
         ]);
 
-        User::create([
+        $professorUser = User::create([
             'name' => 'Professor Teste',
             'email' => 'professor@escola.test',
             'password' => 'password',
@@ -41,8 +41,22 @@ class DatabaseSeeder extends Seeder
         $alunos = Aluno::factory(20)->create();
         $turmas = Turma::factory(5)->create();
 
+        $turmas->first()->professor->update(['user_id' => $professorUser->id]);
+
         foreach ($turmas as $turma) {
-            $turma->alunos()->attach($alunos->random(8)->pluck('id'));
+            $matriculados = $alunos->random(8);
+            $turma->alunos()->attach($matriculados->pluck('id'));
+
+            foreach ($matriculados as $aluno) {
+                foreach (['P1', 'P2'] as $avaliacao) {
+                    Nota::create([
+                        'aluno_id' => $aluno->id,
+                        'turma_id' => $turma->id,
+                        'avaliacao' => $avaliacao,
+                        'valor' => fake()->randomFloat(1, 2, 10),
+                    ]);
+                }
+            }
         }
     }
-}
+}   

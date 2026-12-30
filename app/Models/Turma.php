@@ -30,4 +30,9 @@ class Turma extends Model
             ->withPivot('status')
             ->withTimestamps();
     }
+    
+    public function notas(): HasMany
+    {
+        return $this->hasMany(Nota::class);
+    }
 }

@@ -13,10 +13,15 @@ class Professor extends Model
 
     protected $table = 'professores';
 
-    protected $fillable = ['nome', 'email', 'especialidade'];
+    protected $fillable = ['nome', 'email', 'especialidade', 'user_id'];
 
     public function turmas(): HasMany
     {
         return $this->hasMany(Turma::class);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 }

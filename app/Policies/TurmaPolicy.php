@@ -22,4 +22,14 @@ class TurmaPolicy
     {
         return $user->temPapel(Papel::Admin);
     }
+
+    public function lancarNotas(User $user, Turma $turma): bool
+    {
+        if ($user->temPapel(Papel::Admin)) {
+            return true;
+        }
+
+        return $user->temPapel(Papel::Professor)
+            && $turma->professor->user_id === $user->id;
+    }
 }
