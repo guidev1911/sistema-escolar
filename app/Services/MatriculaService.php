@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Events\MatriculaRealizada;
 use App\Exceptions\MatriculaException;
 use App\Models\Aluno;
 use App\Models\Turma;
@@ -28,6 +29,8 @@ class MatriculaService
 
             $turma->alunos()->attach($aluno->id);
         });
+
+        MatriculaRealizada::dispatch($aluno, $turma);
     }
 
     public function cancelar(Aluno $aluno, Turma $turma): void

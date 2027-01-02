@@ -7,6 +7,7 @@ use App\Models\Aluno;
 use App\Models\Nota;
 use App\Models\Turma;
 use Illuminate\Support\Collection;
+use App\Events\NotaLancada;
 
 class NotaService
 {
@@ -20,6 +21,10 @@ class NotaService
             ['aluno_id' => $aluno->id, 'turma_id' => $turma->id, 'avaliacao' => trim($avaliacao)],
             ['valor' => $valor],
         );
+
+        NotaLancada::dispatch($nota);
+
+        return $nota;
     }
 
     /** @return Collection<int, float> média por aluno_id */
